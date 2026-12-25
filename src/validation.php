@@ -22,14 +22,17 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         // var_dump($_POST['btnAjouter']);
         $_SESSION['erreurNom'] = 'nom invalid!';
         header('Location:create.php');
+        exit();
     }
     if (empty($numero)) {
         $_SESSION['erreurNS'] = 'numéro de serie invalid!';
         header('Location:create.php');
+        exit();
     }
     if (empty($etat)) {
         $_SESSION['erreurEt'] = 'choisir un champ!';
         header('Location:create.php');
+        exit();
     }
     if (empty($id_Lo)) {
         $_SESSION['erreurLo'] = 'choisir un champ!';

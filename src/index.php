@@ -118,7 +118,7 @@ $rowHors = mysqli_fetch_assoc($resultHors);
                     Total équipements
                 </p>
 
-                <h3 class="text-3xl font-bold"><?echo $row["total"];?></h3>
+                <h3 class="text-3xl font-bold"><?echo $row["total"] ?? 0;?></h3>
 
                 <p class="text-xs text-slate-400 mt-2">
                     Équipements enregistrés
@@ -130,7 +130,7 @@ $rowHors = mysqli_fetch_assoc($resultHors);
                     ● En ligne
                 </p>
 
-                <h3 class="text-3xl font-bold"><?echo $rowEn['nbrActif']?></h3>
+                <h3 class="text-3xl font-bold"><?echo $rowEn['nbrActif'] ?? 0?></h3>
 
                 <p class="text-xs text-slate-400 mt-2">
                     Équipements actifs
@@ -142,7 +142,7 @@ $rowHors = mysqli_fetch_assoc($resultHors);
                     ● Hors ligne
                 </p>
 
-                <h3 class="text-3xl font-bold"><?echo $rowHors['nbrHors']?></h3>
+                <h3 class="text-3xl font-bold"><?echo $rowHors['nbrHors'] ?? 0?></h3>
 
                 <p class="text-xs text-slate-400 mt-2">
                     Équipements inactifs
@@ -154,7 +154,7 @@ $rowHors = mysqli_fetch_assoc($resultHors);
                     ⚙ Maintenance
                 </p>
 
-                <h3 class="text-3xl font-bold"><?echo $rowMai['nbrMai']?></h3>
+                <h3 class="text-3xl font-bold"><?echo $rowMai['nbrMai'] ?? 0?></h3>
 
                 <p class="text-xs text-slate-400 mt-2">
                     En cours de maintenance

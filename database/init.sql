@@ -28,7 +28,7 @@ constraint fk_sensors foreign key (Id_Sensors) references Sensors (Id)
 ON DELETE CASCADE 
 );
 
-create table AllGroup( Id INT PRIMARY KEY AUTO_INCREMENT, Nom VARCHAR(255) not null);
+create table AllGroup( Id INT PRIMARY KEY AUTO_INCREMENT, Nom VARCHAR(255) not null,Description varchar(255));
 
 create table DEVICE_GROUP (Id_devices int not null,Id_Groups int not null ,
 -- Definir une cle etrangere vers Devices
@@ -82,7 +82,7 @@ INSERT INTO Measurements (Valeur_Mesuree, Date_Mesure, Id_Sensors) VALUES
 (12.00, '2026-12-15 08:30:00', 8),
 (125.75, '2026-12-15 09:00:00', 9);
 
-INSERT INTO `Groups` (Nom, Description) VALUES
+INSERT INTO AllGroup (Nom, Description) VALUES
 ('Securite', 'Equipements de securite et surveillance'),
 ('Climatisation', 'Equipements de controle de temperature'),
 ('Energie', 'Equipements de gestion energetique'),
