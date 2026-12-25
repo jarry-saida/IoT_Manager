@@ -1,10 +1,10 @@
 <?php 
 include 'connect.php';
 include 'filter.php';
-// $QueryDevices = "SELECT d.Nom,d.Numero_serie,d.Etat,l.Nom  FROM Devices d INNER JOIN Locations l ON d.Id_Locations = l.Id ";
+// $QueryDevices = "SELECT l.Nom  FROM Locations l INNER JOIN Devices d ON d.Id_Locations = l.Id ";
 // $resultDevices = mysqli_query($con,$QueryDevices);
-// $rowDevices = mysqli_fetch_all($resultDevices);
-
+// $rowDevices = mysqli_fetch_all($resultDevices,MYSQLI_ASSOC);
+// var_dump($rowDevices);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -108,7 +108,7 @@ include 'filter.php';
 
             </div>
 
-            <form action="devices.php" method="POST"
+            <form action="devices.php" method="GET"
                   class="flex flex-col md:flex-row gap-3 mb-6">
 
                 <input type="text"
@@ -178,21 +178,28 @@ include 'filter.php';
                                 <span class="<?= $result ?> px-3 py-1 rounded-full text-xs">●<?echo $rowDevicesF[$i]['Etat'];?>
                                 </span>
                             </td>
-
-                            <td class="p-4"><??></td>
-
+                            <? if (!empty($rowDevicesF[$i]['Lieu'])) {?>
+                            <td class="p-4"><?= $rowDevicesF[$i]['Lieu']?></td>
+                            <?}?>
+                                
                             <td class="p-4">
-                                <div class="flex gap-3">
-                                    <a href="../edit.php"
-                                       class="text-blue-600 font-medium">
-                                        Modifier
-                                    </a>
+                            <div class="flex gap-3">
 
-                                    <a href="../delete.php"
-                                       class="text-red-600 font-medium">
-                                        Supprimer
-                                    </a>
-                                </div>
+                                <form action="edit.php" method="POST">
+                                    <input type="hidden" name="id" value="<? ?>">
+
+                                    <input type="submit" value="Modifier"
+                                        class="text-blue-600 font-medium cursor-pointer">
+                                </form>
+
+                                <form action="delete.php" method="POST">
+                                    <input type="hidden" name="id" value="<?= $rowDevicesF[$i]['Id'] ?>">
+
+                                    <input type="submit" value="Supprimer"
+                                        class="text-red-600 font-medium cursor-pointer">
+                                </form>
+
+                            </div>
                             </td>
 
                         </tr>

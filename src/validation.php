@@ -36,6 +36,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         header('Location:create.php');
         exit();
     }
+    
 
     // $sql = "INSERT INTO Devices (Nom, Numero_serie, Etat, Id_Locations) VALUES ('$nom', '$numero', '$etat', $id_Lo)";
 

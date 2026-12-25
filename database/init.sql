@@ -8,27 +8,35 @@ Adresse varchar(255) not null,Description varchar(255) );
 create table Devices (Id integer primary key not null auto_increment,Nom varchar(255) not null,
 Numero_serie varchar(255) unique not null, Etat varchar(50) not null,Id_Locations integer not null ,
 -- Definir une cle etrangere vers la table Locations
-constraint fk_locations foreign key (Id_Locations) references Locations (Id));
+constraint fk_locations foreign key (Id_Locations) references Locations (Id)
+ON DELETE CASCADE
+);
 
 alter table Devices add constraint chk_etat check (Etat in('En ligne','Hors ligne','En maintenance'));
 
 create table Sensors (Id int primary key not null auto_increment ,Nom varchar(255) not null,Type varchar(50) not null,
 Unite_mesure varchar(20) not null,Id_Devices int not null,
 -- Definir une cle etrangere vers la table Devices
-constraint fk_Devices foreign key (Id_Devices) references Devices (Id));
+constraint fk_Devices foreign key (Id_Devices) references Devices (Id)
+ON DELETE CASCADE 
+);
 
 create table Measurements (Id int primary key not null auto_increment,Valeur_Mesuree decimal(10,2) not null,
 Date_Mesure datetime not null,Id_Sensors int not null,
 -- Definir une cle etrangere vers la table Sensors
-constraint fk_sensors foreign key (Id_Sensors) references Sensors (Id));
+constraint fk_sensors foreign key (Id_Sensors) references Sensors (Id)
+ON DELETE CASCADE 
+);
 
 create table AllGroup( Id INT PRIMARY KEY AUTO_INCREMENT, Nom VARCHAR(255) not null);
 
 create table DEVICE_GROUP (Id_devices int not null,Id_Groups int not null ,
 -- Definir une cle etrangere vers Devices
-constraint fk_Devices_groups foreign key (Id_devices) references Devices (Id),
+constraint fk_Devices_groups foreign key (Id_devices) references Devices (Id)
+ON DELETE CASCADE,
 -- Definir une cle etrangere vers Groups
-constraint fk_Groups_device foreign key (Id_Groups) references AllGroup (Id),
+constraint fk_Groups_device foreign key (Id_Groups) references AllGroup (Id)
+ON DELETE CASCADE,
 -- Definir une cle primaire composee des deux identifiants
 -- Elle empeche les associations en double
 constraint pk_device_group primary key (Id_devices,Id_Groups));

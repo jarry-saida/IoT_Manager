@@ -44,10 +44,7 @@ $resultLocations = mysqli_query($con, $queryLocations);
                 ◈ Équipements
             </a>
 
-            <a href="../filter.php"
-               class="p-3 rounded-lg hover:bg-slate-700">
-                ◈ Filter
-            </a>
+        
 
         </nav>
 
@@ -214,7 +211,7 @@ $resultLocations = mysqli_query($con, $queryLocations);
                 </div>
 
             </form>
-
+            
         </section>
 
         <footer class="text-center text-slate-400 text-sm mt-8">
