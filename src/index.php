@@ -60,8 +60,6 @@ $rowHors = mysqli_fetch_assoc($resultHors);
                 ◈ Équipements
             </a>
 
-
-
         </nav>
 
         <div class="mt-auto border-t border-slate-700 pt-5">
@@ -164,53 +162,6 @@ $rowHors = mysqli_fetch_assoc($resultHors);
             </div>
 
         </section>
-        <section class="bg-white p-6 rounded-xl shadow-sm">
-
-            <div class="flex flex-col sm:flex-row justify-between gap-4 mb-6">
-
-                <div>
-                    <h2 class="text-xl font-bold">
-                        Liste des équipements
-                    </h2>
-
-                    <p class="text-sm text-slate-500 mt-1">
-                        Gérez vos équipements IoT.
-                    </p>
-                </div>
-
-            </div>
-
-            <form action="index.php" method="GET"
-                  class="flex flex-col md:flex-row gap-3 mb-6">
-
-                <input type="text"
-                       name="search"
-                       placeholder="Rechercher un équipement..."
-                       class="flex-1 border border-slate-300 rounded-lg
-                              px-4 py-3 outline-none focus:border-cyan-600">
-
-                <select name="etat"
-                        class="border border-slate-300 rounded-lg
-                               px-4 py-3 bg-white">
-
-                    <option value="">Tous les états</option>
-                    <option value="En ligne">En ligne</option>
-                    <option value="Hors ligne">Hors ligne</option>
-                    <option value="En maintenance">En maintenance</option>
-
-                </select>
-
-                <button type="submit" name="btnSubmit"
-                        class="bg-cyan-600 hover:bg-cyan-700
-                               text-white px-5 py-3 rounded-lg">
-                    Rechercher
-                </button>
-
-            </form>
-
-            
-        </section>
-
        
         <footer class="text-center text-slate-400 text-sm mt-8">
             © 2026 IoT Manager - Gestion des équipements IoT

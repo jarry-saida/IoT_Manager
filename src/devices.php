@@ -1,8 +1,10 @@
 <?php 
 include 'connect.php';
-$QueryDevices = "SELECT d.Nom,d.Numero_serie,d.Etat,l.Nom  FROM Devices d INNER JOIN Locations l ON d.Id_Locations = l.Id ";
-$resultDevices = mysqli_query($con,$QueryDevices);
-$rowDevices = mysqli_fetch_all($resultDevices);
+include 'filter.php';
+// $QueryDevices = "SELECT d.Nom,d.Numero_serie,d.Etat,l.Nom  FROM Devices d INNER JOIN Locations l ON d.Id_Locations = l.Id ";
+// $resultDevices = mysqli_query($con,$QueryDevices);
+// $rowDevices = mysqli_fetch_all($resultDevices);
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -36,6 +38,8 @@ $rowDevices = mysqli_fetch_all($resultDevices);
                class="bg-slate-700 p-3 rounded-lg hover:bg-slate-700">
                 ◈ Équipements
             </a>
+
+        
 
 
 
@@ -88,7 +92,55 @@ $rowDevices = mysqli_fetch_all($resultDevices);
             </a>
 
         </section>
-     <div class="overflow-x-auto">
+        <section class="bg-white p-6 rounded-xl shadow-sm">
+
+            <div class="flex flex-col sm:flex-row justify-between gap-4 mb-6">
+
+                <div>
+                    <h2 class="text-xl font-bold">
+                        Liste des équipements
+                    </h2>
+
+                    <p class="text-sm text-slate-500 mt-1">
+                        Gérez vos équipements IoT.
+                    </p>
+                </div>
+
+            </div>
+
+            <form action="devices.php" method="POST"
+                  class="flex flex-col md:flex-row gap-3 mb-6">
+
+                <input type="text"
+                        name="search"
+                        placeholder="Rechercher un équipement..."
+                        class="flex-1 border border-slate-300 rounded-lg
+                        px-4 py-3 outline-none focus:border-cyan-600">
+
+                <select name="etat"
+                        class="border border-slate-300 rounded-lg
+                        px-4 py-3 bg-white">
+
+                    <option value="">Tous les états</option>
+                    <option value="En ligne">En ligne</option>
+                    <option value="Hors ligne">Hors ligne</option>
+                    <option value="En maintenance">En maintenance</option>
+
+                </select>
+
+                <button type="submit" name="btnSubmit"
+                        class="bg-cyan-600 hover:bg-cyan-700
+                        text-white px-5 py-3 rounded-lg">
+                    Rechercher
+                </button>
+
+            </form>
+
+            
+        </section>
+
+            <div class="overflow-x-auto">
+
                 <table class="w-full text-left">
 
                     <thead class="bg-slate-50 text-slate-500 text-sm">
@@ -104,39 +156,39 @@ $rowDevices = mysqli_fetch_all($resultDevices);
                     <tbody class="text-sm">
                         
                         <?
-                        for ($i=0;$i< mysqli_num_rows($resultDevices) ; $i++) {?>
+                        for ($i=0;$i< mysqli_num_rows($resultDevicesF) ; $i++) {?>
 
                         <tr class="border-b border-slate-100 hover:bg-slate-50">
 
-                            <td class="p-4 font-semibold"><?echo $rowDevices[$i][0];?></td>
+                            <td class="p-4 font-semibold"><?echo $rowDevicesF[$i]['Nom'];?></td>
 
-                            <td class="p-4"><?echo  $rowDevices[$i][1];?></td>
+                            <td class="p-4"><?echo  $rowDevicesF[$i]['Numero_serie'];?></td>
 
                             <td class="p-4">
                                 <?
                                     $colorMai = 'text-amber-600 bg-amber-100';
                                     $colorEn = 'bg-green-100 text-green-700';
                                     $colorHors = 'bg-red-100 text-red-600';
-                                    $result = match($rowDevices[$i][2]) {
+                                    $result = match($rowDevicesF[$i]['Etat']) {
                                         'En ligne' => $colorEn,
                                         'En maintenance' => $colorMai,
                                         'Hors ligne' => $colorHors,
                                     };
                                 ?>
-                                <span class="<?= $result ?> px-3 py-1 rounded-full text-xs">●<?echo $rowDevices[$i][2];?>
+                                <span class="<?= $result ?> px-3 py-1 rounded-full text-xs">●<?echo $rowDevicesF[$i]['Etat'];?>
                                 </span>
                             </td>
 
-                            <td class="p-4"><?echo  $rowDevices[$i][3];?></td>
+                            <td class="p-4"><??></td>
 
                             <td class="p-4">
                                 <div class="flex gap-3">
-                                    <a href="devices/edit.php?id=1"
+                                    <a href="../edit.php"
                                        class="text-blue-600 font-medium">
                                         Modifier
                                     </a>
 
-                                    <a href="devices/delete.php?id=1"
+                                    <a href="../delete.php"
                                        class="text-red-600 font-medium">
                                         Supprimer
                                     </a>
@@ -148,7 +200,17 @@ $rowDevices = mysqli_fetch_all($resultDevices);
                     </tbody>
 
                 </table>
-
+                <?
+                if (mysqli_num_rows($resultDevicesF) === 0) {?>
+                    <div class="flex flex-col items-center justify-center p-8 text-center bg-gray-50 rounded-lg border border-gray-200">
+                        <p class="text-gray-500 text-lg font-medium">
+                            Aucun résultat trouvé pour ce filtre.
+                        </p>
+                        <p class="text-gray-400 text-sm mt-2">
+                            Essayez un autre filtre pour trouver ce que vous cherchez.
+                        </p>
+                    </div>
+                <?}?>
             </div>
     <footer class="text-center text-slate-400 text-sm mt-8">
             © 2026 IoT Manager - Gestion des équipements IoT

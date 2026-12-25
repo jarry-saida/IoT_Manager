@@ -44,6 +44,11 @@ $resultLocations = mysqli_query($con, $queryLocations);
                 ◈ Équipements
             </a>
 
+            <a href="../filter.php"
+               class="p-3 rounded-lg hover:bg-slate-700">
+                ◈ Filter
+            </a>
+
         </nav>
 
         <div class="mt-auto border-t border-slate-700 pt-5">
